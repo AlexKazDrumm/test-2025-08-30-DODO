@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"/><title>TableVision — Видео</title>
+<style>body{font-family:system-ui,Arial,sans-serif;max-width:960px;margin:24px auto;padding:0 16px;}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}.card{border:1px solid #ddd;border-radius:12px;padding:16px;margin:12px 0;}.muted{color:#666;font-size:14px}a.button,button{background:#111;color:#fff;border:none;border-radius:10px;padding:10px 14px;cursor:pointer;text-decoration:none;}input[type=file]{padding:8px;}table{width:100%;border-collapse:collapse;}th,td{border-bottom:1px solid #eee;padding:8px;text-align:left;}</style>
+</head><body>
+<header>
+  <h1>TableVision — видео</h1>
+  <form action="/upload" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" accept="video/*" required/>
+    <button type="submit">Загрузить</button>
+  </form>
+</header>
+<div class="card">
+<table><thead><tr><th>Видео</th><th>Размер</th><th>FPS</th><th>Длительность</th><th></th></tr></thead>
+<tbody>
+{% for v in videos %}
+<tr><td>{{v.orig_name}}</td><td>{{v.width}}×{{v.height}}</td><td>{{"%.2f"|format(v.fps or 0)}}</td><td>{{"%.1f"|format(v.duration_sec or 0)}} сек</td><td><a class="button" href="/video/{{v.id}}">Открыть</a></td></tr>
+{% else %}
+<tr><td colspan="5" class="muted">Пока нет видео. Загрузите файл выше.</td></tr>
+{% endfor %}
+</tbody></table></div>
+</body></html>

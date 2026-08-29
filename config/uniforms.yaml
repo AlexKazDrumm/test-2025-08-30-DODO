@@ -1,0 +1,11 @@
+employee_hsv_masks:
+  - name: "black"
+    h_min: 0
+    s_min: 0
+    v_min: 0
+    h_max: 180
+    s_max: 255
+    v_max: 50
+cap_dark_v_threshold: 60
+min_black_ratio_top: 0.55
+require_both_signals: true

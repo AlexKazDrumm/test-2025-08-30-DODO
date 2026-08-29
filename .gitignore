@@ -1,0 +1,65 @@
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# --- Python / build ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.venv/
+.env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- App data / artifacts ---
+db/*.sqlite
+db/*.db
+db/*.db3
+
+reports/
+!reports/.gitkeep
+
+static/*_preview.png
+static/*.jpg
+static/*.jpeg
+static/*.mp4
+static/*.webm
+
+data/videos/*
+!data/videos/.gitkeep
+
+yolov8n.pt
+
+runs/
+.ultralytics/
+.supervision/
+
+logs/
+*.log
+
+*.tmp
+*.bak
+*.swp
+
+# Local secrets and portfolio identity
+.env
+.env.*
+!.env.example
+!.env.*.example
+LOCAL_ORIGIN.txt
+
+# Local development artifacts
+.idea/
+.vscode/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+node_modules/
